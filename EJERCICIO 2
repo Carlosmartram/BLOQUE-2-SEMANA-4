@@ -1,0 +1,55 @@
+import java.util.ArrayList;
+
+public class Producto {
+    protected String nombre;
+    protected double precio;
+
+    public Producto(String nombre, double precio) {
+        this.nombre = nombre;
+        this.precio = precio;
+    }
+
+    public void mostrarInfo() {
+        System.out.println("Nombre: " + nombre);
+        System.out.println("Precio: $" + precio);
+    }
+}
+
+class ProductoFisico extends Producto {
+    private double peso;
+
+    public ProductoFisico(String nombre, double precio, double peso) {
+        super(nombre, precio);
+        this.peso = peso;
+    }
+
+    public double calcularEnvio() {
+        return peso * 2.5;
+    }
+
+    @Override
+    public void mostrarInfo() {
+        super.mostrarInfo();
+        System.out.println("Peso: " + peso + " kg");
+        System.out.println("Costo de envío: $" + calcularEnvio());
+    }
+}
+
+class ProductoDigital extends Producto {
+    private String codigoLicencia;
+
+    public ProductoDigital(String nombre, double precio) {
+        super(nombre, precio);
+        this.codigoLicencia = generarLicencia();
+    }
+
+    public String generarLicencia() {
+        return "LIC-" + (int)(Math.random() * 100000);
+    }
+
+    @Override
+    public void mostrarInfo() {
+        super.mostrarInfo();
+        System.out.println("Código de licencia: " + codigoLicencia);
+    }
+}

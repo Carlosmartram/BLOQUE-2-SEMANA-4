@@ -1,0 +1,44 @@
+public class Usuario {
+    protected String nombre;
+    protected String email;
+
+    public Usuario(String nombre, String email) {
+        this.nombre = nombre;
+        this.email = email;
+    }
+
+    public void mostrarPerfil() {
+        System.out.println("Nombre: " + nombre);
+        System.out.println("Email: " + email);
+    }
+}
+
+class Cliente extends Usuario {
+    private int puntosFidelidad;
+
+    public Cliente(String nombre, String email, int puntosFidelidad) {
+        super(nombre, email);
+        this.puntosFidelidad = puntosFidelidad;
+    }
+
+    @Override
+    public void mostrarPerfil() {
+        super.mostrarPerfil();
+        System.out.println("Puntos de fidelidad: " + puntosFidelidad);
+    }
+}
+
+class Administrador extends Usuario {
+    private String nivelAcceso;
+
+    public Administrador(String nombre, String email, String nivelAcceso) {
+        super(nombre, email);
+        this.nivelAcceso = nivelAcceso;
+    }
+
+    @Override
+    public void mostrarPerfil() {
+        super.mostrarPerfil();
+        System.out.println("Nivel de acceso: " + nivelAcceso);
+    }
+}
